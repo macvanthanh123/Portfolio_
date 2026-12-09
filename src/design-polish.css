@@ -1,0 +1,200 @@
+/* Keep the existing scene and palette; refine the reading surface around it. */
+.portfolio {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.navigation {
+  font-weight: 500;
+}
+
+.navigation a {
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1px;
+}
+
+.navigation a:hover {
+  text-decoration-line: underline;
+}
+
+.header-cv,
+.button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.header-cv {
+  min-height: 44px;
+}
+
+.button-primary {
+  box-shadow: 0 3px 0 #00000018, inset 0 1px 0 #ffffff40;
+}
+
+.hero-greeting {
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.hero h1 {
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+
+.hero-role {
+  letter-spacing: -0.035em;
+  line-height: 1.6;
+}
+
+.hero-description {
+  line-height: 1.85;
+}
+
+h2,
+.contact-section h2 {
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.section-heading > p {
+  line-height: 1.85;
+}
+
+.experience-company h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+}
+
+.experience-company > p {
+  font-weight: 500;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.experience-company > span {
+  line-height: 1.65;
+}
+
+.experience-detail h4 {
+  letter-spacing: -0.015em;
+  margin-bottom: 15px;
+}
+
+.work-details {
+  line-height: 1.85;
+}
+
+.work-details li {
+  margin-bottom: 12px;
+}
+
+.tags li {
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.project-copy h3 {
+  font-size: clamp(26px, 2.5vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.38;
+  margin: 11px 0 20px;
+  text-wrap: balance;
+}
+
+.project-copy > p:not(.project-category) {
+  line-height: 1.85;
+}
+
+.project-category {
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.project-visual,
+.evaluation-gallery figure > a {
+  border-radius: 14px;
+  box-shadow: 0 16px 40px #0000001c;
+}
+
+.evaluation-gallery figcaption {
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+.evaluation-full-image {
+  text-underline-offset: 4px;
+}
+
+.visual-title {
+  line-height: 1.6;
+}
+
+.project-metrics strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.about-lead {
+  letter-spacing: -0.02em;
+  line-height: 1.75;
+}
+
+.skill-list > h3 {
+  letter-spacing: -0.025em;
+}
+
+.skill-group h4 {
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.skill-group p {
+  line-height: 1.8;
+}
+
+.skill-group .skill-tools {
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+.education-note > strong {
+  line-height: 1.6;
+}
+
+.email-row > a {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.7;
+}
+
+.email-row > button {
+  border-radius: 8px;
+}
+
+.cv-download {
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .hero h1 {
+    letter-spacing: -0.05em;
+  }
+
+  .project-copy h3 {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .tags li {
+    padding: 5px 9px;
+  }
+
+  .project-visual,
+  .evaluation-gallery figure > a {
+    border-radius: 11px;
+  }
+}

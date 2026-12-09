@@ -58,9 +58,15 @@
             "vite": "6.3.5"
       },
       "scripts": {
+            "test:gemini": "node scripts/test-gemini.mjs",
             "dev": "vite",
             "build": "vite build",
-            "predeploy": "npm run build",
+            "build:gh-pages": "vite build --base=/Portfolio_/",
+            "predeploy": "npm run build:gh-pages",
             "deploy": "gh-pages -d build"
+      },
+      "allowScripts": {
+            "esbuild@0.25.12": true,
+            "@swc/core@1.15.6": true
       }
 }

@@ -1,61 +1,86 @@
-import { useEffect } from 'react';
-import { Navigation } from './components/Navigation';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { SkillsSection } from './components/SkillsSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { ContactSection } from './components/ContactSection';
-import { ParticleBackground } from './components/ParticleBackground';
-import { ChatBot } from './components/ChatBot';
-import { SplineViewer } from './components/SplineViewer';
+import { useEffect, useState } from "react";
+import {
+  MotionConfig,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { SplineViewer } from "./components/SplineViewer";
+import { StudioHeader } from "./components/StudioHeader";
+import { StudioHero } from "./components/StudioHero";
+import { TechMarquee } from "./components/TechMarquee";
+import { StudioExperience } from "./components/StudioExperience";
+import { StudioProjects } from "./components/StudioProjects";
+import { StudioAbout } from "./components/StudioAbout";
+import { StudioContact } from "./components/StudioContact";
+import { SPLINE_SCENE_URL } from "./data/portfolioData";
+import "./styles/portfolio-studio.css";
 
 export default function App() {
+  const prefersReduced = useReducedMotion();
+  const [sceneEnabled, setSceneEnabled] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  const { scrollY } = useScroll();
+  // Match idoharti.com hero scroll-out: smoothly fade and slightly scale back on scroll
+  // so Spline never ghosts behind downstream dark sections.
+  const sceneOpacity = useTransform(scrollY, [0, 560], [1, 0]);
+  const sceneScale = useTransform(scrollY, [0, 560], [1, 0.94]);
+
   useEffect(() => {
-    // Smooth scroll behavior
-    document.documentElement.style.scrollBehavior = 'smooth';
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setSceneEnabled(!preference.matches);
+    preference.addEventListener("change", onChange);
+    return () => preference.removeEventListener("change", onChange);
   }, []);
 
   return (
-    <div className="relative bg-slate-950 text-white overflow-hidden">
-      {/* Spline 3D Background - Full Page */}
-      <div className="fixed inset-0 z-0">
-        <SplineViewer
-          sceneUrl="https://prod.spline.design/XZAsVt2CuWd7dyBL/scene.splinecode"
-          className="w-full h-full"
-        />
+    <MotionConfig reducedMotion="user">
+      <div className="portfolio-studio">
+        <motion.div
+          className="scene-background"
+          aria-hidden="true"
+          style={
+            prefersReduced
+              ? undefined
+              : { opacity: sceneOpacity, scale: sceneScale }
+          }
+        >
+          {sceneEnabled ? (
+            <SplineViewer
+              sceneUrl={SPLINE_SCENE_URL}
+              className="scene-viewer"
+            />
+          ) : (
+            <div className="scene-static">
+              <span />
+              <span />
+              <span />
+            </div>
+          )}
+          <div className="scene-shade" />
+        </motion.div>
+
+        <a href="#main" className="skip-link">
+          Đến nội dung chính
+        </a>
+
+        <StudioHeader />
+
+        <main id="main">
+          <StudioHero
+            sceneEnabled={sceneEnabled}
+            onToggleScene={() => setSceneEnabled((prev) => !prev)}
+          />
+          <TechMarquee />
+          <StudioExperience />
+          <StudioProjects />
+          <StudioAbout />
+          <StudioContact />
+        </main>
       </div>
-
-      {/* Animated Particle Background */}
-      <ParticleBackground />
-
-      {/* Navigation */}
-      <Navigation />
-
-      {/* Main Content */}
-      <main className="relative z-10">
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-
-      {/* AI ChatBot */}
-      <ChatBot />
-
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-800/50 bg-slate-950/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 py-8 text-center">
-          <p className="text-slate-400">
-            © 2024 Hồ sơ Kỹ sư AI. Xây dựng bằng React, Tailwind CSS & Motion.
-          </p>
-          <p className="text-slate-500 text-sm mt-2">
-            Thiết kế với niềm đam mê cho AI & Machine Learning
-          </p>
-        </div>
-      </footer>
-    </div>
+    </MotionConfig>
   );
 }

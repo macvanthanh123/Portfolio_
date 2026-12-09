@@ -52,7 +52,7 @@ export function ContactSection() {
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/macvanthanh123', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/thanh-m%E1%BA%A1c-825a93319/', label: 'LinkedIn' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/m%E1%BA%A1c-thanh-825a93319/', label: 'LinkedIn' },
     { icon: MessageSquare, href: '#', label: 'Discord' },
   ];
 
