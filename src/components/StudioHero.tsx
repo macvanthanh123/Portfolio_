@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, ChevronDown, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, MapPin } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 import { MagneticLink } from "./MotionPrimitives";
 
@@ -108,7 +108,6 @@ export function StudioHero({ sceneEnabled, onToggleScene }: StudioHeroProps) {
             className={`scene-toggle-dot ${sceneEnabled ? "is-on" : ""}`}
             aria-hidden="true"
           />
-          <Sparkles size={14} aria-hidden="true" />
           <span>{sceneEnabled ? "Tắt nền 3D" : "Bật nền 3D"}</span>
         </button>
         <p>
