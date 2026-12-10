@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Database,
@@ -18,7 +18,6 @@ import {
   YOLO_VIEWS,
 } from "../data/portfolioData";
 import {
-  CountUpMetric,
   RevealBlock,
   SpotlightSurface,
 } from "./MotionPrimitives";
@@ -39,7 +38,7 @@ export function StudioProjects() {
   const [yoloIndex, setYoloIndex] = useState(0);
   const [lightbox, setLightbox] = useState<LightboxPayload | null>(null);
   const [ragStep, setRagStep] = useState<number>(0);
-  const [ragPaused, setRagPaused] = useState<boolean>(false);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
 
   const activeEval = EVALUATION_SLIDES[evalIndex];
   const activeYolo = YOLO_VIEWS[yoloIndex];
@@ -57,23 +56,8 @@ export function StudioProjects() {
     });
   }, []);
 
-  // Gentle auto-cycle across RAG pipeline nodes unless hovered/selected
   useEffect(() => {
-    if (prefersReduced || ragPaused) return;
-    const timer = window.setInterval(() => {
-      setRagStep((prev) => (prev + 1) % RAG_NODES.length);
-    }, 2400);
-    return () => window.clearInterval(timer);
-  }, [prefersReduced, ragPaused]);
-
-  // Close lightbox with Escape key
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    if (lightbox) lightboxRef.current?.showModal();
   }, [lightbox]);
 
   return (
@@ -90,11 +74,7 @@ export function StudioProjects() {
               <br />
               đã thực hiện.
             </h2>
-            <p>
-              Từ ứng dụng đến đánh giá chất lượng AI.
-              <br />
-              Từ dữ liệu, mô hình đến ứng dụng.
-            </p>
+            <p>Đánh giá ứng dụng AI, nhận diện lửa và khói, tra cứu luật thuế.</p>
           </div>
         </RevealBlock>
 
@@ -168,22 +148,6 @@ export function StudioProjects() {
                       );
                     })}
                   </div>
-
-                  <button
-                    type="button"
-                    className="frame-zoom-btn"
-                    aria-label={`Phóng to ảnh: ${activeEval.caption}`}
-                    onClick={() =>
-                      setLightbox({
-                        src: activeEval.image,
-                        alt: activeEval.alt,
-                        caption: activeEval.caption,
-                      })
-                    }
-                  >
-                    <Maximize2 size={14} aria-hidden="true" />
-                    <span>Phóng to</span>
-                  </button>
                 </div>
 
                 <div className="eval-stage">
@@ -196,36 +160,28 @@ export function StudioProjects() {
                       exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
                       transition={{ duration: 0.16, ease: EASE_STUDIO }}
                     >
-                      <button
-                        type="button"
-                        className="eval-image-trigger"
-                        onClick={() =>
-                          setLightbox({
+                      <img
+                        className="project-preview"
+                        src={activeEval.image}
+                        alt={activeEval.alt}
+                        width={activeEval.width}
+                        height={activeEval.height}
+                      />
+                      <figcaption className="frame-caption">
+                        <span>{activeEval.caption}</span>
+                        <button
+                          type="button"
+                          className="frame-zoom-btn"
+                          aria-label={`Phóng to ảnh: ${activeEval.caption}`}
+                          onClick={() => setLightbox({
                             src: activeEval.image,
                             alt: activeEval.alt,
                             caption: activeEval.caption,
-                          })
-                        }
-                        aria-label={`Xem lớn sơ đồ: ${activeEval.caption}`}
-                      >
-                        <img
-                          src={activeEval.image}
-                          alt={activeEval.alt}
-                          width={activeEval.width}
-                          height={activeEval.height}
-                        />
-                      </button>
-                      <figcaption className="frame-caption">
-                        <span>{activeEval.caption}</span>
-                        <a
-                          className="evaluation-full-image"
-                          href={activeEval.image}
-                          target="_blank"
-                          rel="noreferrer"
+                          })}
                         >
-                          <span>Mở ảnh đầy đủ</span>
-                          <ExternalLink size={12} aria-hidden="true" />
-                        </a>
+                          <Maximize2 size={14} aria-hidden="true" />
+                          Phóng to
+                        </button>
                       </figcaption>
                     </motion.figure>
                   </AnimatePresence>
@@ -294,21 +250,23 @@ export function StudioProjects() {
                       exit={prefersReduced ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.16, ease: EASE_STUDIO }}
                     >
-                      <button
-                        type="button"
-                        className="results-link"
-                        aria-label={`Phóng to: ${activeYolo.caption}`}
-                        onClick={() =>
-                          setLightbox({
+                      <img className="project-preview" src={activeYolo.image} alt={activeYolo.alt} />
+                      <div className="frame-caption">
+                        <span>{activeYolo.caption}</span>
+                        <button
+                          type="button"
+                          className="frame-zoom-btn"
+                          aria-label={`Phóng to ảnh: ${activeYolo.caption}`}
+                          onClick={() => setLightbox({
                             src: activeYolo.image,
                             alt: activeYolo.alt,
                             caption: activeYolo.caption,
-                          })
-                        }
-                      >
-                        <img src={activeYolo.image} alt={activeYolo.alt} />
-                      </button>
-                      <p className="vision-chart-caption">{activeYolo.caption}</p>
+                          })}
+                        >
+                          <Maximize2 size={14} aria-hidden="true" />
+                          Phóng to
+                        </button>
+                      </div>
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -316,13 +274,8 @@ export function StudioProjects() {
                 <div className="project-metrics">
                   {YOLO_METRICS.map((metric) => (
                     <div key={metric.label} className="metric-cell">
-                      <strong>
-                        <CountUpMetric
-                          target={metric.target}
-                          decimals={metric.decimals}
-                          prefix={metric.prefix}
-                          suffix={metric.suffix}
-                        />
+                      <strong className="tabular-nums">
+                        {metric.prefix}{metric.target.toFixed(metric.decimals).replace(".", ",")}{metric.suffix}
                       </strong>
                       <span>{metric.label}</span>
                     </div>
@@ -412,17 +365,13 @@ export function StudioProjects() {
                 </a>
               </div>
 
-              <div
-                className="studio-frame rag-frame"
-                onMouseEnter={() => setRagPaused(true)}
-                onMouseLeave={() => setRagPaused(false)}
-              >
+              <div className="studio-frame rag-frame">
                 <div className="frame-toolbar">
                   <span className="frame-heading-label">
                     Kiến trúc luồng xử lý RAG
                   </span>
                   <span className="frame-meta-label">
-                    Nhấp từng bước để xem chi tiết
+                    Chọn từng bước để xem chi tiết
                   </span>
                 </div>
 
@@ -487,50 +436,35 @@ export function StudioProjects() {
         </RevealBlock>
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            className="studio-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={lightbox.caption}
-            initial={prefersReduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={() => setLightbox(null)}
-          >
-            <motion.div
-              className="studio-lightbox-card"
-              initial={
-                prefersReduced ? false : { opacity: 0, scale: 0.96, y: 10 }
-              }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={
-                prefersReduced ? undefined : { opacity: 0, scale: 0.96, y: 8 }
-              }
-              transition={{ duration: 0.22, ease: EASE_STUDIO }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="studio-lightbox-head">
-                <p>{lightbox.caption}</p>
+      {lightbox && (
+        <dialog
+          ref={lightboxRef}
+          className="studio-lightbox"
+          aria-labelledby="lightbox-caption"
+          onClose={() => setLightbox(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+        >
+          <div className="studio-lightbox-card">
+            <div className="studio-lightbox-head">
+              <p id="lightbox-caption">{lightbox.caption}</p>
+              <form method="dialog">
                 <button
-                  type="button"
+                  type="submit"
                   className="lightbox-close-btn"
                   aria-label="Đóng cửa sổ xem ảnh"
-                  onClick={() => setLightbox(null)}
                 >
-                  <X size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
-              </div>
-              <div className="studio-lightbox-media">
-                <img src={lightbox.src} alt={lightbox.alt} />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </form>
+            </div>
+            <div className="studio-lightbox-media">
+              <img src={lightbox.src} alt={lightbox.alt} />
+            </div>
+          </div>
+        </dialog>
+      )}
     </section>
   );
 }

@@ -9,7 +9,6 @@ import {
 import { SplineViewer } from "./components/SplineViewer";
 import { StudioHeader } from "./components/StudioHeader";
 import { StudioHero } from "./components/StudioHero";
-import { TechMarquee } from "./components/TechMarquee";
 import { StudioExperience } from "./components/StudioExperience";
 import { StudioProjects } from "./components/StudioProjects";
 import { StudioAbout } from "./components/StudioAbout";
@@ -74,7 +73,6 @@ export default function App() {
             sceneEnabled={sceneEnabled}
             onToggleScene={() => setSceneEnabled((prev) => !prev)}
           />
-          <TechMarquee />
           <StudioExperience />
           <StudioProjects />
           <StudioAbout />

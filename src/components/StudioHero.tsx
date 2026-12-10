@@ -31,10 +31,6 @@ export function StudioHero({ sceneEnabled, onToggleScene }: StudioHeroProps) {
       <div className="hero-stage-spacer" aria-hidden="true" />
 
       <div className="hero-copy">
-        <motion.p className="hero-greeting" {...enter(0.05)}>
-          {PROFILE.greeting}
-        </motion.p>
-
         <h1 id="hero-title" className="hero-title">
           <span className="hero-line-clip">
             <motion.span

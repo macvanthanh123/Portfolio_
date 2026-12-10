@@ -11,7 +11,6 @@ export const SPLINE_SCENE_URL =
 export const PROFILE = {
   brand: "thanh",
   fullName: "Mạc Văn Thanh",
-  greeting: "Xin chào, mình là Thanh.",
   role: "AI Engineer",
   level: "Fresher",
   heroSummary:
@@ -36,21 +35,6 @@ export const NAVIGATION: NavItem[] = [
   { id: "projects", label: "Dự án" },
   { id: "about", label: "Về tôi" },
   { id: "contact", label: "Liên hệ" },
-];
-
-export const TECH_MARQUEE: string[] = [
-  "PyTorch",
-  "FastAPI",
-  "RAG Architecture",
-  "LLM-as-a-Judge",
-  "YOLOv8",
-  "PostgreSQL",
-  "Gemini API",
-  "Dify",
-  "Flowise AI",
-  "OpenCV",
-  "Docker",
-  "MCP",
 ];
 
 export interface ExperienceEntry {
@@ -117,7 +101,7 @@ export const EVALUATION_SLIDES: EvaluationSlide[] = [
     tabLabel: "Tổng quan Eval",
     image: evaluationOverview,
     alt: "Sơ đồ xác định tiêu chí chất lượng, chấm theo tiêu chuẩn của con người và kiểm chứng lại kết quả AI",
-    caption: "Từ tiêu chí chất lượng đến đánh giá và kiểm chứng lại.",
+    caption: "Đặt tiêu chí chất lượng, chấm câu trả lời theo tiêu chuẩn của con người rồi kiểm chứng lại.",
     width: 1023,
     height: 573,
   },
@@ -126,7 +110,7 @@ export const EVALUATION_SLIDES: EvaluationSlide[] = [
     tabLabel: "Quy trình 5 bước",
     image: evaluationWorkflow,
     alt: "Quy trình Eval gồm thiết lập, chuẩn bị dataset, xây dựng evaluators, đánh giá offline và online",
-    caption: "Dataset và evaluators trong quy trình đánh giá offline, online.",
+    caption: "Thiết lập tiêu chí, chuẩn bị dữ liệu, xây dựng bộ chấm điểm rồi đánh giá offline và online.",
     width: 1031,
     height: 551,
   },
@@ -146,7 +130,7 @@ export const YOLO_VIEWS: YoloView[] = [
     label: "Training Curves",
     image: trainingResults,
     alt: "Biểu đồ loss, precision, recall và mAP qua 50 epochs huấn luyện YOLO",
-    caption: "Loss, Precision, Recall và mAP qua 50 epochs huấn luyện.",
+    caption: "Theo dõi loss, precision, recall và mAP trong 50 epoch. Trên tập validation, mAP@50 đạt 91,1%.",
   },
   {
     id: "pr",

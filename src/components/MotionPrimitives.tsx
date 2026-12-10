@@ -1,7 +1,6 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   motion,
-  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -106,66 +105,6 @@ export function SpotlightSurface({
       )}
       {children}
     </Component>
-  );
-}
-
-interface CountUpMetricProps {
-  target: number;
-  decimals?: number;
-  prefix?: string;
-  suffix?: string;
-}
-
-export function CountUpMetric({
-  target,
-  decimals = 0,
-  prefix = "",
-  suffix = "",
-}: CountUpMetricProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.15 });
-  const prefersReduced = useReducedMotion();
-  const [display, setDisplay] = useState(() =>
-    prefersReduced ? target : 0,
-  );
-
-  useEffect(() => {
-    if (!isInView) return;
-    if (prefersReduced) {
-      setDisplay(target);
-      return;
-    }
-
-    let rafId = 0;
-    const duration = 950;
-    const start = performance.now();
-
-    const step = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(target * eased);
-      if (progress < 1) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        setDisplay(target);
-      }
-    };
-
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [isInView, prefersReduced, target]);
-
-  const formatted =
-    decimals > 0
-      ? display.toFixed(decimals).replace(".", ",")
-      : Math.round(display).toString();
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {prefix}
-      {formatted}
-      {suffix}
-    </span>
   );
 }
 
